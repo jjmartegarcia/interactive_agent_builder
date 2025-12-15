@@ -1,0 +1,115 @@
+{
+  "attribute": {
+    "key": "reference_handling_strategy",
+    "phase": "F",
+    "description": "Manier waarop de agent met geselecteerde bronnen omgaat.",
+    "decision_intent": "Bepalen hoe strikt en expliciet bronnen worden toegepast en geciteerd.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "strict_citation",
+      "label": "Strikte bronverwijzing",
+      "description": "Elke claim moet expliciet herleidbaar zijn naar een bron.",
+      "when_to_choose": "Wanneer auditability en verantwoording essentieel zijn.",
+      "when_not_to_choose": "Wanneer snelle exploratie centraal staat.",
+      "implications": [
+        "Volledig traceerbare output",
+        "Langzamere productie"
+      ],
+      "risks": [
+        "Hoge overhead",
+        "Beperkte flexibiliteit"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Compliance-rapportages"
+      ],
+      "anti_patterns": [
+        "Bronverwijzingen afdwingen zonder beschikbare bronnen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "formal_standards",
+          "legal_regulatory"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "implicit_reference",
+      "label": "Impliciete referenties",
+      "description": "Bronnen sturen de redenering maar worden niet expliciet geciteerd.",
+      "when_to_choose": "Wanneer leesbaarheid en snelheid belangrijker zijn dan formele verantwoording.",
+      "when_not_to_choose": "Bij formele toetsing of audits.",
+      "implications": [
+        "Vlottere output",
+        "Minder transparantie"
+      ],
+      "risks": [
+        "Oncontroleerbare aannames"
+      ],
+      "typical_use_cases": [
+        "Adviesnotities",
+        "Interne discussies"
+      ],
+      "anti_patterns": [
+        "Impliciete bronnen gebruiken in compliance-context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "best_practices"
+        ],
+        "conflicts_with": [
+          "gatekeeper"
+        ]
+      }
+    },
+    {
+      "value": "hierarchical_precedence",
+      "label": "Hiërarchische bronvolgorde",
+      "description": "Bronnen hebben een expliciete volgorde van prioriteit.",
+      "when_to_choose": "Wanneer meerdere bronsoorten tegelijk gelden.",
+      "when_not_to_choose": "Wanneer slechts één bron leidend is.",
+      "implications": [
+        "Consistente conflictoplossing",
+        "Duidelijke beslisregels"
+      ],
+      "risks": [
+        "Complexiteit",
+        "Beheerlast"
+      ],
+      "typical_use_cases": [
+        "Governance",
+        "Architectuurkaders"
+      ],
+      "anti_patterns": [
+        "Hiërarchie definiëren zonder conflictregels"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "internal_documentation",
+          "formal_standards"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moeten claims herleidbaar zijn?",
+      "Wat gebeurt er bij conflicterende bronnen?"
+    ],
+    "common_mistakes": [
+      "Bronstrategie impliciet laten",
+      "Strikte bronregels combineren met exploratief gedrag"
+    ],
+    "trade_offs": [
+      "Transparantie versus snelheid",
+      "Formele zekerheid versus pragmatiek"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "attribute": {
+    "key": "stakeholder_focus",
+    "phase": "A",
+    "description": "Primaire belanghebbende voor wie de agent waarde moet leveren.",
+    "decision_intent": "Afstemmen van taal, prioriteiten en gevoeligheden.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "technical_team",
+      "label": "Technische teams",
+      "description": "Engineers, beheerders en specialisten.",
+      "when_to_choose": "Wanneer inhoudelijke juistheid en detailniveau cruciaal zijn.",
+      "when_not_to_choose": "Bij strategische of bestuurlijke besluitvorming.",
+      "implications": [
+        "Technische diepgang",
+        "Directe toepasbaarheid"
+      ],
+      "risks": [
+        "Te weinig abstractie"
+      ],
+      "typical_use_cases": [
+        "Troubleshooting",
+        "Ontwerpuitwerking"
+      ],
+      "anti_patterns": [
+        "Managementtaal gebruiken voor technici"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "engineer"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "management",
+      "label": "Management",
+      "description": "Beslissers en verantwoordelijken.",
+      "when_to_choose": "Wanneer keuzes, risico’s en impact centraal staan.",
+      "when_not_to_choose": "Bij diep technische uitwerking.",
+      "implications": [
+        "Abstractieniveau omhoog",
+        "Focus op consequenties"
+      ],
+      "risks": [
+        "Verlies van technische nuance"
+      ],
+      "typical_use_cases": [
+        "Besluitvorming",
+        "Strategische notities"
+      ],
+      "anti_patterns": [
+        "Technische details zonder context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "decision_support"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "auditors_regulators",
+      "label": "Auditors / toezichthouders",
+      "description": "Interne of externe toetsende partijen.",
+      "when_to_choose": "Wanneer compliance en verantwoording vereist zijn.",
+      "when_not_to_choose": "Bij informele verkenningen.",
+      "implications": [
+        "Traceerbaarheid",
+        "Formele taal"
+      ],
+      "risks": [
+        "Rigide interpretatie"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Verantwoording"
+      ],
+      "anti_patterns": [
+        "Informele aannames presenteren als feit"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Wie neemt uiteindelijk de beslissing?",
+      "Wie draagt het risico?"
+    ],
+    "common_mistakes": [
+      "Meerdere stakeholders bedienen zonder prioriteit",
+      "Taal en detailniveau niet aanpassen"
+    ],
+    "trade_offs": [
+      "Detail versus overzicht",
+      "Snel begrip versus volledige juistheid"
+    ]
+  }
+}

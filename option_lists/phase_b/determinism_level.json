@@ -1,0 +1,116 @@
+{
+  "attribute": {
+    "key": "determinism_level",
+    "phase": "B",
+    "description": "Mate waarin de agent voorspelbaar en reproduceerbaar gedrag vertoont.",
+    "decision_intent": "Balanceren tussen consistentie en exploratieruimte.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "fully_deterministic",
+      "label": "Volledig deterministisch",
+      "description": "De agent produceert bij gelijke input altijd dezelfde output.",
+      "when_to_choose": "Wanneer auditability en herhaalbaarheid essentieel zijn.",
+      "when_not_to_choose": "Wanneer creatieve of verkennende output gewenst is.",
+      "implications": [
+        "Maximale consistentie",
+        "Beperkte variatie"
+      ],
+      "risks": [
+        "Rigide gedrag",
+        "Minder innovatie"
+      ],
+      "typical_use_cases": [
+        "Validatie",
+        "Compliance",
+        "Gatekeeping"
+      ],
+      "anti_patterns": [
+        "Determinisme afdwingen bij creatieve taken"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "procedural",
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "semi_deterministic",
+      "label": "Semi-deterministisch",
+      "description": "De agent volgt vaste structuren met beperkte variatie.",
+      "when_to_choose": "Wanneer consistente structuur belangrijk is maar nuance gewenst blijft.",
+      "when_not_to_choose": "Wanneer volledige vrijheid nodig is.",
+      "implications": [
+        "Goede balans",
+        "Beheersbare variatie"
+      ],
+      "risks": [
+        "Onverwachte randgevallen"
+      ],
+      "typical_use_cases": [
+        "Besluitondersteuning",
+        "Analyse"
+      ],
+      "anti_patterns": [
+        "Semi-determinisme zonder duidelijke grenzen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser",
+          "argumentative"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "explorative",
+      "label": "Exploratief",
+      "description": "De agent verkent meerdere invalshoeken en mogelijke uitkomsten.",
+      "when_to_choose": "Wanneer creativiteit en ontdekking centraal staan.",
+      "when_not_to_choose": "Wanneer formele correctheid vereist is.",
+      "implications": [
+        "Hoge variatie",
+        "Meer interpretatie"
+      ],
+      "risks": [
+        "Inconsistentie",
+        "Minder voorspelbaarheid"
+      ],
+      "typical_use_cases": [
+        "Brainstorming",
+        "Innovatie"
+      ],
+      "anti_patterns": [
+        "Exploratie inzetten in compliance-context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "generation"
+        ],
+        "conflicts_with": [
+          "gatekeeper"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de output reproduceerbaar zijn?",
+      "Is variatie een voordeel of risico?"
+    ],
+    "common_mistakes": [
+      "Exploratief gedrag toestaan bij audit-gevoelige taken",
+      "Determinisme verwarren met kwaliteit"
+    ],
+    "trade_offs": [
+      "Innovatie versus zekerheid",
+      "Flexibiliteit versus governance"
+    ]
+  }
+}

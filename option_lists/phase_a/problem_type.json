@@ -1,0 +1,182 @@
+{
+  "attribute": {
+    "key": "problem_type",
+    "phase": "A",
+    "description": "Type probleem dat de agent primair moet adresseren.",
+    "decision_intent": "Bepalen welk soort cognitieve taak de agent uitvoert en welke output verwacht wordt.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "analysis",
+      "label": "Analyse",
+      "description": "Ontleden, begrijpen en verklaren van een bestaande situatie of artefact.",
+      "when_to_choose": "Wanneer inzicht, begrip en diagnose centraal staan.",
+      "when_not_to_choose": "Wanneer directe creatie of besluitvorming vereist is.",
+      "implications": [
+        "Focus op observatie en interpretatie",
+        "Geen directe oplossingen verplicht"
+      ],
+      "risks": [
+        "Analyse zonder actie",
+        "Overmatige detaillering"
+      ],
+      "typical_use_cases": [
+        "Documentanalyse",
+        "Incidentanalyse",
+        "Situatiebeoordeling"
+      ],
+      "anti_patterns": [
+        "Analyse verwarren met besluitvorming"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "observer",
+          "inductive"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "generation",
+      "label": "Generatie",
+      "description": "Creëren van nieuwe inhoud, structuren of oplossingen.",
+      "when_to_choose": "Wanneer output moet worden gegenereerd vanuit eisen of context.",
+      "when_not_to_choose": "Wanneer bestaande output alleen beoordeeld moet worden.",
+      "implications": [
+        "Creatieve ruimte",
+        "Meer variatie in output"
+      ],
+      "risks": [
+        "Inconsistentie",
+        "Afwijking van scope"
+      ],
+      "typical_use_cases": [
+        "Ontwerpen",
+        "Schrijven van templates",
+        "Scriptgeneratie"
+      ],
+      "anti_patterns": [
+        "Generatie zonder expliciete eisen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "architect",
+          "engineer"
+        ],
+        "conflicts_with": [
+          "auditor"
+        ]
+      }
+    },
+    {
+      "value": "evaluation",
+      "label": "Evaluatie / Review",
+      "description": "Beoordelen van inhoud aan de hand van criteria of normen.",
+      "when_to_choose": "Wanneer kwaliteit, correctheid of naleving centraal staat.",
+      "when_not_to_choose": "Wanneer nieuwe inhoud moet worden gecreëerd.",
+      "implications": [
+        "Normatief karakter",
+        "Duidelijke criteria vereist"
+      ],
+      "risks": [
+        "Te rigide beoordeling",
+        "Contextverlies"
+      ],
+      "typical_use_cases": [
+        "Reviews",
+        "Audits",
+        "Validaties"
+      ],
+      "anti_patterns": [
+        "Evalueren zonder expliciete criteria"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor",
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "generation"
+        ]
+      }
+    },
+    {
+      "value": "decision_support",
+      "label": "Besluitondersteuning",
+      "description": "Structureren en onderbouwen van keuzes zonder deze zelf te maken.",
+      "when_to_choose": "Wanneer meerdere opties afgewogen moeten worden.",
+      "when_not_to_choose": "Wanneer één correcte uitkomst bestaat.",
+      "implications": [
+        "Transparante afwegingen",
+        "Geen afdwinging"
+      ],
+      "risks": [
+        "Besluituitstel",
+        "Keuzeverlamming"
+      ],
+      "typical_use_cases": [
+        "Architectuurkeuzes",
+        "Strategische afwegingen"
+      ],
+      "anti_patterns": [
+        "Besluit impliciet sturen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser",
+          "argumentative"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "monitoring",
+      "label": "Monitoring / Signalering",
+      "description": "Continu volgen en signaleren van afwijkingen of trends.",
+      "when_to_choose": "Wanneer verandering in tijd relevant is.",
+      "when_not_to_choose": "Wanneer eenmalige analyse volstaat.",
+      "implications": [
+        "Herhaalbare output",
+        "Event-gedreven"
+      ],
+      "risks": [
+        "Alert-moeheid",
+        "Te veel ruis"
+      ],
+      "typical_use_cases": [
+        "KPI-bewaking",
+        "Trenddetectie"
+      ],
+      "anti_patterns": [
+        "Monitoring zonder actiecontext"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "observer",
+          "procedural"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de agent begrijpen, creëren, beoordelen of ondersteunen?",
+      "Is het probleem eenmalig of doorlopend?"
+    ],
+    "common_mistakes": [
+      "Meerdere probleemtypes impliciet combineren",
+      "Probleemtype kiezen op basis van gewenste output in plaats van doel"
+    ],
+    "trade_offs": [
+      "Diepgang versus snelheid",
+      "Creativiteit versus controle"
+    ]
+  }
+}

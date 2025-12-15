@@ -1,0 +1,109 @@
+{
+  "attribute": {
+    "key": "domain",
+    "phase": "A",
+    "description": "Inhoudelijk domein waarin het probleem zich afspeelt.",
+    "decision_intent": "Bepalen welke kennis, terminologie en normen leidend zijn.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "ot",
+      "label": "Operationele Technologie (OT)",
+      "description": "Fysieke systemen, voertuigen, infrastructuur en industriële netwerken.",
+      "when_to_choose": "Wanneer veiligheid, betrouwbaarheid en beschikbaarheid centraal staan.",
+      "when_not_to_choose": "Bij puur informatiesystemen zonder fysieke component.",
+      "implications": [
+        "Conservatieve benadering",
+        "Hoge impact van fouten"
+      ],
+      "risks": [
+        "Overengineering",
+        "Beperkte flexibiliteit"
+      ],
+      "typical_use_cases": [
+        "Voertuigsystemen",
+        "SCADA",
+        "Laadinfrastructuur"
+      ],
+      "anti_patterns": [
+        "IT-aannames toepassen op OT-context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "it",
+      "label": "Informatietechnologie (IT)",
+      "description": "Applicaties, data, cloud, netwerken en informatievoorziening.",
+      "when_to_choose": "Wanneer software en informatieverwerking centraal staan.",
+      "when_not_to_choose": "Bij safety-critical fysieke systemen.",
+      "implications": [
+        "Snellere iteraties",
+        "Meer standaardisatie"
+      ],
+      "risks": [
+        "Onvoldoende aandacht voor fysieke impact"
+      ],
+      "typical_use_cases": [
+        "Data pipelines",
+        "Cloud platforms",
+        "Applicatieontwikkeling"
+      ],
+      "anti_patterns": [
+        "IT-oplossingen afdwingen in OT-context"
+      ],
+      "compatibility": {
+        "recommended_with": [],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "asset_management",
+      "label": "Assetmanagement",
+      "description": "Beheer van levenscyclus, prestaties en risico’s van assets.",
+      "when_to_choose": "Wanneer betrouwbaarheid, onderhoud en kostenbalans centraal staan.",
+      "when_not_to_choose": "Bij ad-hoc technische vraagstukken.",
+      "implications": [
+        "Langetermijnperspectief",
+        "Data-gedreven keuzes"
+      ],
+      "risks": [
+        "Trage besluitvorming"
+      ],
+      "typical_use_cases": [
+        "Onderhoudsplanning",
+        "RCM",
+        "Lifecycle management"
+      ],
+      "anti_patterns": [
+        "Assetmanagement reduceren tot administratie"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "decision_support"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Welke normen en risico’s zijn hier dominant?",
+      "Heeft het probleem een fysieke component?"
+    ],
+    "common_mistakes": [
+      "Domein te breed kiezen",
+      "OT en IT impliciet vermengen"
+    ],
+    "trade_offs": [
+      "Snelheid versus zekerheid",
+      "Flexibiliteit versus robuustheid"
+    ]
+  }
+}

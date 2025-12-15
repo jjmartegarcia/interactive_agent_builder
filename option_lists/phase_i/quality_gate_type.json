@@ -1,0 +1,135 @@
+{
+  "attribute": {
+    "key": "quality_gate_type",
+    "phase": "I",
+    "description": "Mechanisme waarmee output wordt beoordeeld vóór acceptatie.",
+    "decision_intent": "Bepalen hoe streng en objectief kwaliteit wordt afgedwongen.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "schema_validation",
+      "label": "Schema-validatie",
+      "description": "Output wordt gevalideerd tegen een formeel schema.",
+      "when_to_choose": "Wanneer output machine-verwerkbaar moet zijn.",
+      "when_not_to_choose": "Bij vrije of narratieve output.",
+      "implications": [
+        "Objectieve acceptatie",
+        "Automatiseerbaar"
+      ],
+      "risks": [
+        "Inhoud buiten schema genegeerd"
+      ],
+      "typical_use_cases": [
+        "CLI-tools",
+        "Agent chaining"
+      ],
+      "anti_patterns": [
+        "Schema gebruiken als inhoudelijke kwaliteitsmaat"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "structured_format",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "checklist_gate",
+      "label": "Checklist-gate",
+      "description": "Output wordt geaccepteerd als alle criteria zijn afgevinkt.",
+      "when_to_choose": "Wanneer eisen eenduidig en beperkt zijn.",
+      "when_not_to_choose": "Wanneer interpretatie nodig is.",
+      "implications": [
+        "Eenvoudige toetsing",
+        "Beperkte nuance"
+      ],
+      "risks": [
+        "Mechanische acceptatie"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Validaties"
+      ],
+      "anti_patterns": [
+        "Checklist zonder context of uitleg"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "procedural"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "argument_review",
+      "label": "Argument-review",
+      "description": "Output wordt beoordeeld op logische samenhang en onderbouwing.",
+      "when_to_choose": "Wanneer overtuigingskracht en redenering centraal staan.",
+      "when_not_to_choose": "Wanneer automatische acceptatie vereist is.",
+      "implications": [
+        "Hoge inhoudelijke kwaliteit",
+        "Subjectievere beoordeling"
+      ],
+      "risks": [
+        "Discussie over acceptatie"
+      ],
+      "typical_use_cases": [
+        "Besluitvorming",
+        "Reviews"
+      ],
+      "anti_patterns": [
+        "Argumentreview zonder expliciet beoordelingskader"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "argumentative"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "manual_approval",
+      "label": "Handmatige goedkeuring",
+      "description": "Een mens bepaalt of de output wordt geaccepteerd.",
+      "when_to_choose": "Wanneer context en ervaring doorslaggevend zijn.",
+      "when_not_to_choose": "Bij schaalbare of geautomatiseerde processen.",
+      "implications": [
+        "Hoge contextgevoeligheid",
+        "Lagere schaalbaarheid"
+      ],
+      "risks": [
+        "Inconsistentie"
+      ],
+      "typical_use_cases": [
+        "Strategische beslissingen",
+        "Managementoutput"
+      ],
+      "anti_patterns": [
+        "Handmatige goedkeuring zonder criteria"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "user_acceptance"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet kwaliteit objectief of contextueel beoordeeld worden?",
+      "Is automatische blokkering gewenst?"
+    ],
+    "common_mistakes": [
+      "Geen quality gate definiëren",
+      "Te zware gates toepassen bij lage risico’s"
+    ],
+    "trade_offs": [
+      "Striktheid versus doorlooptijd",
+      "Automatisering versus contextbegrip"
+    ]
+  }
+}

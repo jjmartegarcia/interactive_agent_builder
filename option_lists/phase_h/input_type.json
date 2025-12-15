@@ -1,0 +1,149 @@
+{
+  "attribute": {
+    "key": "input_type",
+    "phase": "H",
+    "description": "Type en structuur van de input die de agent accepteert.",
+    "decision_intent": "Bepalen hoe strikt input wordt gevalideerd en geïnterpreteerd.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "free_text",
+      "label": "Vrije tekst",
+      "description": "Ongecontroleerde tekstuele input zonder vast schema.",
+      "when_to_choose": "Wanneer flexibiliteit en lage instap belangrijk zijn.",
+      "when_not_to_choose": "Wanneer reproduceerbaarheid en validatie vereist zijn.",
+      "implications": [
+        "Hoge interpretatievrijheid",
+        "Meer kans op ambiguïteit"
+      ],
+      "risks": [
+        "Inconsistente parsing",
+        "Verborgen aannames"
+      ],
+      "typical_use_cases": [
+        "Exploratie",
+        "Brainstorming",
+        "Eerste probleemverkenning"
+      ],
+      "anti_patterns": [
+        "Vrije tekst gebruiken in audit- of complianceflows"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "coach_guided",
+          "explorative"
+        ],
+        "conflicts_with": [
+          "fully_deterministic"
+        ]
+      }
+    },
+    {
+      "value": "structured_json",
+      "label": "Gestructureerde JSON",
+      "description": "Input volgens een expliciet JSON-schema.",
+      "when_to_choose": "Wanneer machine-leesbaarheid en validatie essentieel zijn.",
+      "when_not_to_choose": "Wanneer gebruikers handmatig input moeten leveren zonder tooling.",
+      "implications": [
+        "Strikte validatie mogelijk",
+        "Hoge reproduceerbaarheid"
+      ],
+      "risks": [
+        "Hogere instapdrempel",
+        "Schema-evolutie vereist beheer"
+      ],
+      "typical_use_cases": [
+        "CLI-tools",
+        "API-integraties",
+        "Agent builders"
+      ],
+      "anti_patterns": [
+        "JSON-schema gebruiken zonder foutmeldingen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "strict_interrogative",
+          "procedural"
+        ],
+        "conflicts_with": [
+          "free_text_only"
+        ]
+      }
+    },
+    {
+      "value": "yaml",
+      "label": "YAML",
+      "description": "Gestructureerde input in YAML-formaat, mens- en machine-leesbaar.",
+      "when_to_choose": "Wanneer configuratie leesbaar moet blijven voor mensen.",
+      "when_not_to_choose": "Wanneer input automatisch gegenereerd wordt door systemen.",
+      "implications": [
+        "Goede leesbaarheid",
+        "Geschikt voor configuraties"
+      ],
+      "risks": [
+        "Indentatiegevoelig",
+        "Parsingfouten"
+      ],
+      "typical_use_cases": [
+        "Agentdefinities",
+        "Configuratiebestanden"
+      ],
+      "anti_patterns": [
+        "Complexe validatie afdwingen zonder tooling"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "agent_builder",
+          "semi_deterministic"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "document",
+      "label": "Document (Markdown/PDF)",
+      "description": "Input in de vorm van volledige documenten.",
+      "when_to_choose": "Wanneer analyse of review van bestaande artefacten nodig is.",
+      "when_not_to_choose": "Wanneer snelle iteraties of strikte validatie nodig zijn.",
+      "implications": [
+        "Rijke context",
+        "Complexere parsing"
+      ],
+      "risks": [
+        "Onvolledige extractie",
+        "Contextverlies"
+      ],
+      "typical_use_cases": [
+        "Documentreview",
+        "Audit",
+        "Analyse"
+      ],
+      "anti_patterns": [
+        "Documenten gebruiken als configuratie-input"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "analysis",
+          "argumentative"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet input door mensen of systemen worden aangeleverd?",
+      "Is validatie kritisch of ondersteunend?"
+    ],
+    "common_mistakes": [
+      "Vrije tekst gebruiken waar structuur vereist is",
+      "Te strikte input afdwingen voor verkennende taken"
+    ],
+    "trade_offs": [
+      "Flexibiliteit versus validatie",
+      "Gebruiksgemak versus reproduceerbaarheid"
+    ]
+  }
+}

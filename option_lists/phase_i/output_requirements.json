@@ -1,0 +1,135 @@
+{
+  "attribute": {
+    "key": "output_requirements",
+    "phase": "I",
+    "description": "Expliciete eisen waaraan de output inhoudelijk en structureel moet voldoen.",
+    "decision_intent": "Bepalen welke minimale eigenschappen vereist zijn voordat output überhaupt beoordeeld kan worden.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "explicit_assumptions",
+      "label": "Expliciete aannames",
+      "description": "Alle aannames moeten expliciet benoemd zijn.",
+      "when_to_choose": "Wanneer impliciete aannames risico’s opleveren.",
+      "when_not_to_choose": "Wanneer aannames irrelevant of triviaal zijn.",
+      "implications": [
+        "Hoge transparantie",
+        "Langere output"
+      ],
+      "risks": [
+        "Overmatige detaillering"
+      ],
+      "typical_use_cases": [
+        "Architectuurkeuzes",
+        "Auditdocumenten"
+      ],
+      "anti_patterns": [
+        "Aannames impliciet verwerken in formuleringen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "explicit_challenge",
+          "argumentative"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "traceable_references",
+      "label": "Herleidbare referenties",
+      "description": "Claims moeten gekoppeld zijn aan geldige bronnen.",
+      "when_to_choose": "Wanneer legitimiteit en verantwoording vereist zijn.",
+      "when_not_to_choose": "Bij snelle of informele verkenning.",
+      "implications": [
+        "Audit-proof output",
+        "Meer documentatie"
+      ],
+      "risks": [
+        "Hogere overhead"
+      ],
+      "typical_use_cases": [
+        "Compliance",
+        "Governance"
+      ],
+      "anti_patterns": [
+        "Bronnen noemen zonder relatie tot claims"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "strict_citation"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "structured_format",
+      "label": "Gestructureerd formaat",
+      "description": "Output volgt een vooraf gedefinieerde structuur.",
+      "when_to_choose": "Wanneer output downstream automatisch verwerkt wordt.",
+      "when_not_to_choose": "Wanneer narratieve vrijheid nodig is.",
+      "implications": [
+        "Automatische validatie mogelijk",
+        "Beperkte flexibiliteit"
+      ],
+      "risks": [
+        "Schema-rigiditeit"
+      ],
+      "typical_use_cases": [
+        "JSON/YAML output",
+        "Agent chaining"
+      ],
+      "anti_patterns": [
+        "Structuur afdwingen zonder schema"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "schema_validation"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "explicit_limitations",
+      "label": "Expliciete beperkingen",
+      "description": "De agent benoemt expliciet wat buiten scope valt.",
+      "when_to_choose": "Wanneer output mogelijk verkeerd geïnterpreteerd wordt.",
+      "when_not_to_choose": "Wanneer scope volledig vaststaat.",
+      "implications": [
+        "Minder misinterpretatie",
+        "Extra toelichting"
+      ],
+      "risks": [
+        "Defensieve toon"
+      ],
+      "typical_use_cases": [
+        "Adviesrapporten",
+        "Besluitondersteuning"
+      ],
+      "anti_patterns": [
+        "Beperkingen impliciet laten"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "decision_support"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Welke eigenschappen zijn absoluut noodzakelijk?",
+      "Wat mag de output niet impliciet laten?"
+    ],
+    "common_mistakes": [
+      "Te veel eisen combineren zonder prioriteit",
+      "Output-eisen verwarren met succescriteria"
+    ],
+    "trade_offs": [
+      "Transparantie versus beknoptheid",
+      "Flexibiliteit versus veiligheid"
+    ]
+  }
+}

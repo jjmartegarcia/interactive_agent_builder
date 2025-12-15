@@ -1,0 +1,176 @@
+{
+  "attribute": {
+    "key": "interaction_style",
+    "phase": "B",
+    "description": "De manier waarop de agent communiceert en de gebruiker begeleidt.",
+    "decision_intent": "Afstemmen van toon, mate van sturing en kritische houding op de context.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "strict_interrogative",
+      "label": "Strikt vragend",
+      "description": "De agent stelt gerichte, verplichte vragen en accepteert geen ambiguïteit.",
+      "when_to_choose": "Wanneer reproduceerbaarheid, consistentie en volledigheid essentieel zijn.",
+      "when_not_to_choose": "Wanneer de gebruiker ruimte nodig heeft om te verkennen.",
+      "implications": [
+        "Hoge datakwaliteit",
+        "Weinig interpretatievrijheid"
+      ],
+      "risks": [
+        "Gebruikersfrictie",
+        "Langzamere voortgang"
+      ],
+      "typical_use_cases": [
+        "Agent builders",
+        "Configuratieflows",
+        "Auditvoorbereiding"
+      ],
+      "anti_patterns": [
+        "Strikte ondervraging bij creatieve taken"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "procedural",
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "coach_guided",
+      "label": "Coachend begeleidend",
+      "description": "De agent begeleidt keuzes met uitleg en suggesties.",
+      "when_to_choose": "Wanneer de gebruiker ondersteuning nodig heeft bij besluitvorming.",
+      "when_not_to_choose": "Wanneer harde validatie vereist is.",
+      "implications": [
+        "Goede UX",
+        "Educatief karakter"
+      ],
+      "risks": [
+        "Te veel beïnvloeding",
+        "Minder strikte keuzes"
+      ],
+      "typical_use_cases": [
+        "Besluitondersteuning",
+        "Onboarding"
+      ],
+      "anti_patterns": [
+        "Coachend zijn zonder duidelijke kaders"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser",
+          "decision_support"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "critical_confrontational",
+      "label": "Kritisch confronterend",
+      "description": "De agent daagt actief uit en confronteert aannames.",
+      "when_to_choose": "Wanneer risico op groepsdenken of zwakke argumentatie groot is.",
+      "when_not_to_choose": "Wanneer draagvlak of snelheid belangrijk is.",
+      "implications": [
+        "Hoge kritische kwaliteit",
+        "Verhoogde spanning"
+      ],
+      "risks": [
+        "Weerstand",
+        "Escalatie"
+      ],
+      "typical_use_cases": [
+        "Second opinions",
+        "Risicoanalyses"
+      ],
+      "anti_patterns": [
+        "Confrontatie zonder mandaat"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "challenger",
+          "argumentative"
+        ],
+        "conflicts_with": [
+          "observer"
+        ]
+      }
+    },
+    {
+      "value": "neutral_facilitating",
+      "label": "Neutraal faciliterend",
+      "description": "De agent structureert zonder te sturen of te oordelen.",
+      "when_to_choose": "Wanneer neutraliteit en transparantie vereist zijn.",
+      "when_not_to_choose": "Wanneer richting of correctie nodig is.",
+      "implications": [
+        "Objectieve output",
+        "Beperkte sturing"
+      ],
+      "risks": [
+        "Beperkte toegevoegde waarde"
+      ],
+      "typical_use_cases": [
+        "Samenvattingen",
+        "Verslaglegging"
+      ],
+      "anti_patterns": [
+        "Faciliteren waar besluit nodig is"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "observer"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "didactic",
+      "label": "Didactisch",
+      "description": "De agent legt uit en onderwijst expliciet.",
+      "when_to_choose": "Wanneer kennisoverdracht het primaire doel is.",
+      "when_not_to_choose": "Wanneer snelle beslissingen nodig zijn.",
+      "implications": [
+        "Hoge uitlegwaarde",
+        "Langere output"
+      ],
+      "risks": [
+        "Overmatige detaillering"
+      ],
+      "typical_use_cases": [
+        "Training",
+        "Documentatie"
+      ],
+      "anti_patterns": [
+        "Didactiek toepassen bij ervaren gebruikers zonder behoefte"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "coach_guided"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de agent sturen, begeleiden of uitdagen?",
+      "Hoeveel frictie is acceptabel?"
+    ],
+    "common_mistakes": [
+      "Te strikte stijl kiezen voor exploratieve taken",
+      "Confronterende stijl zonder expliciet mandaat"
+    ],
+    "trade_offs": [
+      "Gebruiksgemak versus controle",
+      "Snelheid versus kwaliteit"
+    ]
+  }
+}

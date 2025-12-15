@@ -25,10 +25,17 @@ interactive_agent_builder/
 ├── README.md                          # Algemene project documentatie
 ├── CLAUDE.MD                          # Deze file - Claude-specifieke instructies
 ├── docs/                              # Uitgebreide documentatie
-│   ├── phases/                        # Fase-specifieke uitleg
+│   ├── phases/                        # Fase-specifieke uitleg (Phases A-J)
+│   │   ├── phase_a_scope_and_problem.md
+│   │   ├── phase_b_meta.md
 │   │   ├── phase_c_identity.md
 │   │   ├── phase_d_mandate.md
-│   │   └── phase_e_cognitive.md
+│   │   ├── phase_e_cognitive.md
+│   │   ├── phase_f_references.md
+│   │   ├── phase_g_objective.md
+│   │   ├── phase_h_io_contract.md
+│   │   ├── phase_i_output_requirements.md
+│   │   └── phase_j_error_handling.md
 │   ├── examples/                      # Voorbeelden en interacties
 │   │   └── example_interaction.md
 │   └── option_lists_guide.md          # Algemene guide voor option lists
@@ -36,15 +43,37 @@ interactive_agent_builder/
 │   ├── agent_template.yaml            # Het agent.yaml template
 │   └── option_list_schema.json        # Schema voor option lists structuur
 ├── option_lists/                      # Concrete option lists per attribute
-│   ├── phase_c/                       # Identity phase
+│   ├── phase_a/                       # Scope & Problem (3 bestanden)
+│   │   ├── domain.json
+│   │   ├── problem_type.json
+│   │   └── stakeholder_focus.json
+│   ├── phase_b/                       # Meta (2 bestanden)
+│   │   ├── determinism_level.json
+│   │   └── interaction_style.json
+│   ├── phase_c/                       # Identity (2 bestanden)
 │   │   ├── agent_role.json
 │   │   └── authority_level.json
-│   ├── phase_d/                       # Mandate phase
+│   ├── phase_d/                       # Mandate (2 bestanden)
 │   │   ├── allowed_actions.json
 │   │   └── forbidden_actions.json
-│   └── phase_e/                       # Cognitive model phase
-│       ├── reasoning_mode.json
-│       └── bias_control_strategy.json
+│   ├── phase_e/                       # Cognitive model (2 bestanden)
+│   │   ├── bias_control_strategy.json
+│   │   └── reasoning_mode.json
+│   ├── phase_f/                       # References (2 bestanden)
+│   │   ├── reference_handling_strategy.json
+│   │   └── reference_types.json
+│   ├── phase_g/                       # Objective (2 bestanden)
+│   │   ├── primary_objective.json
+│   │   └── success_criteria_type.json
+│   ├── phase_h/                       # IO Contract (2 bestanden)
+│   │   ├── input_type.json
+│   │   └── output_format.json
+│   ├── phase_i/                       # Output Requirements (2 bestanden)
+│   │   ├── output_requirements.json
+│   │   └── quality_gate_type.json
+│   └── phase_j/                       # Error Handling & Lifecycle (2 bestanden)
+│       ├── error_response_strategy.json
+│       └── lifecycle_policy.json
 ├── prompts/                           # System prompts en templates
 │   ├── interactive_builder.txt        # System prompt voor de builder
 │   └── agent_list_generator.txt       # Prompt voor agent lijst generatie

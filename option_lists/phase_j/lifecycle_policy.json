@@ -1,0 +1,138 @@
+{
+  "attribute": {
+    "key": "lifecycle_policy",
+    "phase": "J",
+    "description": "Regels voor gebruik, wijziging en beëindiging van de agent.",
+    "decision_intent": "Bepalen hoe de agent zich gedraagt over tijd en bij wijzigingen.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "static",
+      "label": "Statisch",
+      "description": "De agent verandert niet na activatie.",
+      "when_to_choose": "Wanneer stabiliteit en auditability cruciaal zijn.",
+      "when_not_to_choose": "Wanneer iteratieve verbetering gewenst is.",
+      "implications": [
+        "Maximale reproduceerbaarheid",
+        "Geen adaptatie"
+      ],
+      "risks": [
+        "Veroudering",
+        "Beperkte leerbaarheid"
+      ],
+      "typical_use_cases": [
+        "Compliance agents",
+        "Audit agents"
+      ],
+      "anti_patterns": [
+        "Statische agent gebruiken in dynamische context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "fully_deterministic"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "versioned",
+      "label": "Versie-gebonden",
+      "description": "Wijzigingen leiden tot expliciete nieuwe versies.",
+      "when_to_choose": "Wanneer gecontroleerde evolutie nodig is.",
+      "when_not_to_choose": "Wanneer realtime adaptatie vereist is.",
+      "implications": [
+        "Traceerbaarheid",
+        "Beheerlast"
+      ],
+      "risks": [
+        "Versiecomplexiteit"
+      ],
+      "typical_use_cases": [
+        "Productie-agents",
+        "Agent libraries"
+      ],
+      "anti_patterns": [
+        "Versies wijzigen zonder changelog"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "adaptive",
+      "label": "Adaptief",
+      "description": "De agent past gedrag aan op basis van gebruik.",
+      "when_to_choose": "Wanneer leervermogen belangrijker is dan reproduceerbaarheid.",
+      "when_not_to_choose": "Wanneer auditability vereist is.",
+      "implications": [
+        "Verbetering over tijd",
+        "Minder voorspelbaar"
+      ],
+      "risks": [
+        "Drift",
+        "Oncontroleerbare wijzigingen"
+      ],
+      "typical_use_cases": [
+        "Assistents",
+        "Exploratieve tools"
+      ],
+      "anti_patterns": [
+        "Adaptief gedrag zonder monitoring"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "explorative"
+        ],
+        "conflicts_with": [
+          "static"
+        ]
+      }
+    },
+    {
+      "value": "time_bound",
+      "label": "Tijdgebonden",
+      "description": "De agent is actief binnen een vooraf bepaalde periode.",
+      "when_to_choose": "Wanneer tijdelijke inzet gewenst is.",
+      "when_not_to_choose": "Wanneer langdurig gebruik voorzien is.",
+      "implications": [
+        "Beperkte levensduur",
+        "Duidelijk eindpunt"
+      ],
+      "risks": [
+        "Vergeten heractivatie"
+      ],
+      "typical_use_cases": [
+        "Pilots",
+        "Hackathons"
+      ],
+      "anti_patterns": [
+        "Tijdgebonden agent gebruiken zonder evaluatiemoment"
+      ],
+      "compatibility": {
+        "recommended_with": [],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de agent kunnen veranderen?",
+      "Is herleidbaarheid belangrijker dan leervermogen?"
+    ],
+    "common_mistakes": [
+      "Adaptiviteit toestaan zonder governance",
+      "Lifecycle niet expliciet vastleggen"
+    ],
+    "trade_offs": [
+      "Stabiliteit versus evolutie",
+      "Beheerlast versus flexibiliteit"
+    ]
+  }
+}

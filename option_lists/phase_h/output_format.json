@@ -1,0 +1,166 @@
+{
+  "attribute": {
+    "key": "output_format",
+    "phase": "H",
+    "description": "Formaat en structuur van de output die de agent produceert.",
+    "decision_intent": "Borgen dat output direct bruikbaar is in vervolgprocessen.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "json",
+      "label": "JSON",
+      "description": "Machine-leesbare gestructureerde output.",
+      "when_to_choose": "Wanneer output door systemen of scripts verwerkt wordt.",
+      "when_not_to_choose": "Wanneer output primair door mensen gelezen wordt.",
+      "implications": [
+        "Eenvoudige parsing",
+        "Strikte structuur"
+      ],
+      "risks": [
+        "Minder leesbaar voor mensen"
+      ],
+      "typical_use_cases": [
+        "API-responses",
+        "CLI-tools",
+        "Agent chaining"
+      ],
+      "anti_patterns": [
+        "JSON gebruiken voor narratieve uitleg"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "structured_json",
+          "procedural"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "yaml",
+      "label": "YAML",
+      "description": "Mensvriendelijke gestructureerde output.",
+      "when_to_choose": "Wanneer configuraties of definities worden gegenereerd.",
+      "when_not_to_choose": "Wanneer maximale machine-compatibiliteit vereist is.",
+      "implications": [
+        "Goed leesbaar",
+        "Geschikt voor versiebeheer"
+      ],
+      "risks": [
+        "Parsinggevoeligheid"
+      ],
+      "typical_use_cases": [
+        "agent.yaml",
+        "Configuratiebestanden"
+      ],
+      "anti_patterns": [
+        "YAML gebruiken zonder schema"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "agent_builder"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "markdown",
+      "label": "Markdown",
+      "description": "Leesbare tekst met lichte structuur.",
+      "when_to_choose": "Wanneer uitleg, rapportage of documentatie nodig is.",
+      "when_not_to_choose": "Wanneer output automatisch verwerkt moet worden.",
+      "implications": [
+        "Hoge leesbaarheid",
+        "Geschikt voor reviews"
+      ],
+      "risks": [
+        "Niet strikt valideerbaar"
+      ],
+      "typical_use_cases": [
+        "Rapporten",
+        "Analyseverslagen"
+      ],
+      "anti_patterns": [
+        "Markdown gebruiken als data-interface"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "analysis",
+          "didactic"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "diff",
+      "label": "Diff",
+      "description": "Verschilweergave tussen twee versies.",
+      "when_to_choose": "Wanneer wijzigingen inzichtelijk gemaakt moeten worden.",
+      "when_not_to_choose": "Wanneer volledige output vereist is.",
+      "implications": [
+        "Focus op verandering",
+        "Beperkte context"
+      ],
+      "risks": [
+        "Misinterpretatie zonder context"
+      ],
+      "typical_use_cases": [
+        "Review",
+        "Configuratiewijzigingen"
+      ],
+      "anti_patterns": [
+        "Diff presenteren zonder bronversies"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "evaluation",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "checklist",
+      "label": "Checklist",
+      "description": "Lijst met af te vinken items of criteria.",
+      "when_to_choose": "Wanneer verificatie of validatie centraal staat.",
+      "when_not_to_choose": "Wanneer nuance of argumentatie vereist is.",
+      "implications": [
+        "Eenduidige toetsing",
+        "Beperkte diepgang"
+      ],
+      "risks": [
+        "Mechanische toepassing"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Validatie"
+      ],
+      "anti_patterns": [
+        "Checklist gebruiken als vervanging voor analyse"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "procedural",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de output door mensen of systemen gebruikt worden?",
+      "Is structuur of leesbaarheid belangrijker?"
+    ],
+    "common_mistakes": [
+      "Narratieve output leveren waar structuur vereist is",
+      "Meerdere outputformaten zonder duidelijke scheiding"
+    ],
+    "trade_offs": [
+      "Leesbaarheid versus verwerkbaarheid",
+      "Volledigheid versus focus"
+    ]
+  }
+}

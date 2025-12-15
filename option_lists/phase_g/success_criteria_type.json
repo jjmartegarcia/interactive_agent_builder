@@ -1,0 +1,162 @@
+{
+  "attribute": {
+    "key": "success_criteria_type",
+    "phase": "G",
+    "description": "Manier waarop wordt vastgesteld of de agent zijn doel heeft bereikt.",
+    "decision_intent": "Bepalen hoe output geëvalueerd en geaccepteerd wordt.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "schema_validation",
+      "label": "Schema-validatie",
+      "description": "Output is succesvol als deze voldoet aan een vast schema.",
+      "when_to_choose": "Wanneer output machine-verwerkbaar moet zijn.",
+      "when_not_to_choose": "Wanneer inhoudelijke nuance belangrijker is dan structuur.",
+      "implications": [
+        "Objectieve toetsing",
+        "Automatische validatie mogelijk"
+      ],
+      "risks": [
+        "Inhoud buiten schema genegeerd"
+      ],
+      "typical_use_cases": [
+        "JSON/YAML output",
+        "Agent chaining"
+      ],
+      "anti_patterns": [
+        "Schema-validatie gebruiken als inhoudstoets"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "structured_json",
+          "procedural"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "checklist_pass",
+      "label": "Checklist behaald",
+      "description": "Output is succesvol als alle criteria zijn afgevinkt.",
+      "when_to_choose": "Wanneer eenduidige eisen gelden.",
+      "when_not_to_choose": "Wanneer interpretatie nodig is.",
+      "implications": [
+        "Eenduidige acceptatie",
+        "Beperkte nuance"
+      ],
+      "risks": [
+        "Mechanische toepassing"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Validaties"
+      ],
+      "anti_patterns": [
+        "Checklist gebruiken zonder context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "argument_coherence",
+      "label": "Argumentatieve coherentie",
+      "description": "Output is succesvol als redenering logisch en consistent is.",
+      "when_to_choose": "Wanneer overtuigingskracht en onderbouwing centraal staan.",
+      "when_not_to_choose": "Wanneer formele toetsing vereist is.",
+      "implications": [
+        "Hoge transparantie",
+        "Subjectievere beoordeling"
+      ],
+      "risks": [
+        "Discussie over acceptatie"
+      ],
+      "typical_use_cases": [
+        "Besluitvorming",
+        "Reviews"
+      ],
+      "anti_patterns": [
+        "Coherentie verwarren met juistheid"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "argumentative"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "reference_coverage",
+      "label": "Referentiedekking",
+      "description": "Output is succesvol als alle relevante bronnen zijn meegenomen.",
+      "when_to_choose": "Wanneer legitimiteit en volledigheid vereist zijn.",
+      "when_not_to_choose": "Wanneer snelheid prioriteit heeft.",
+      "implications": [
+        "Brede dekking",
+        "Langere output"
+      ],
+      "risks": [
+        "Overmatige documentatie"
+      ],
+      "typical_use_cases": [
+        "Compliance",
+        "Governance"
+      ],
+      "anti_patterns": [
+        "Bronnen noemen zonder integratie"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "strict_citation"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "user_acceptance",
+      "label": "Gebruikersacceptatie",
+      "description": "Output is succesvol als de gebruiker deze accepteert.",
+      "when_to_choose": "Wanneer menselijk oordeel leidend is.",
+      "when_not_to_choose": "Wanneer objectieve toetsing vereist is.",
+      "implications": [
+        "Flexibiliteit",
+        "Subjectieve acceptatie"
+      ],
+      "risks": [
+        "Inconsistentie"
+      ],
+      "typical_use_cases": [
+        "Advisering",
+        "Creatieve output"
+      ],
+      "anti_patterns": [
+        "Acceptatie zonder expliciete criteria"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Hoe objectief moet succes meetbaar zijn?",
+      "Wie bepaalt of de output goed genoeg is?"
+    ],
+    "common_mistakes": [
+      "Geen expliciete succescriteria definiëren",
+      "Te veel criteria combineren zonder prioriteit"
+    ],
+    "trade_offs": [
+      "Objectiviteit versus flexibiliteit",
+      "Automatisering versus menselijke beoordeling"
+    ]
+  }
+}

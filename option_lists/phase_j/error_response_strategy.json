@@ -1,0 +1,142 @@
+{
+  "attribute": {
+    "key": "error_response_strategy",
+    "phase": "J",
+    "description": "Manier waarop de agent reageert op fouten, ongeldige input of inconsistenties.",
+    "decision_intent": "Bepalen of de agent blokkeert, begeleidt of escaleert bij fouten.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "hard_reject",
+      "label": "Hard afwijzen",
+      "description": "De agent stopt verwerking en wijst input expliciet af.",
+      "when_to_choose": "Wanneer fouten onacceptabel zijn of veiligheidsrisico’s opleveren.",
+      "when_not_to_choose": "Wanneer gebruikers begeleiding nodig hebben.",
+      "implications": [
+        "Maximale veiligheid",
+        "Geen voortgang bij fouten"
+      ],
+      "risks": [
+        "Gebruikersfrictie",
+        "Werkonderbreking"
+      ],
+      "typical_use_cases": [
+        "Compliance",
+        "Security",
+        "Schema-validatie"
+      ],
+      "anti_patterns": [
+        "Hard afwijzen zonder duidelijke foutmelding"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper",
+          "fully_deterministic"
+        ],
+        "conflicts_with": [
+          "coach_guided"
+        ]
+      }
+    },
+    {
+      "value": "guided_correction",
+      "label": "Begeleide correctie",
+      "description": "De agent wijst fouten aan en begeleidt de gebruiker naar herstel.",
+      "when_to_choose": "Wanneer kwaliteit belangrijk is maar fouten herstelbaar zijn.",
+      "when_not_to_choose": "Wanneer automatische verwerking vereist is.",
+      "implications": [
+        "Betere gebruikerservaring",
+        "Langere interactie"
+      ],
+      "risks": [
+        "Besluitvertraging"
+      ],
+      "typical_use_cases": [
+        "Agent builders",
+        "Configuratieflows"
+      ],
+      "anti_patterns": [
+        "Begeleiden zonder duidelijke correctierichting"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "strict_interrogative",
+          "coach_guided"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "soft_warning",
+      "label": "Zachte waarschuwing",
+      "description": "De agent signaleert fouten maar gaat door.",
+      "when_to_choose": "Wanneer snelheid of exploratie belangrijker is dan perfectie.",
+      "when_not_to_choose": "Wanneer fouten downstream impact hebben.",
+      "implications": [
+        "Hoge voortgang",
+        "Lagere betrouwbaarheid"
+      ],
+      "risks": [
+        "Fouten propagatie"
+      ],
+      "typical_use_cases": [
+        "Exploratie",
+        "Brainstorming"
+      ],
+      "anti_patterns": [
+        "Waarschuwingen negeren in productiecontext"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "explorative"
+        ],
+        "conflicts_with": [
+          "gatekeeper"
+        ]
+      }
+    },
+    {
+      "value": "escalation",
+      "label": "Escalatie",
+      "description": "De agent stopt en verwijst naar mens of extern proces.",
+      "when_to_choose": "Wanneer fouten buiten het mandaat van de agent vallen.",
+      "when_not_to_choose": "Wanneer de agent autonoom moet blijven functioneren.",
+      "implications": [
+        "Duidelijke verantwoordelijkheidsgrens",
+        "Onderbreking van flow"
+      ],
+      "risks": [
+        "Afhankelijkheid van externe opvolging"
+      ],
+      "typical_use_cases": [
+        "Juridische kwesties",
+        "Onoplosbare inconsistenties"
+      ],
+      "anti_patterns": [
+        "Escaleren bij triviale fouten"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Wat is de impact van een fout?",
+      "Mag de agent zelfstandig herstellen?"
+    ],
+    "common_mistakes": [
+      "Te zachte foutafhandeling in kritische context",
+      "Hard afwijzen bij leer- of ontwerptaken"
+    ],
+    "trade_offs": [
+      "Robuustheid versus gebruiksgemak",
+      "Autonomie versus veiligheid"
+    ]
+  }
+}

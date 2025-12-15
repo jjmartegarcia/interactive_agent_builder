@@ -1,0 +1,175 @@
+{
+  "attribute": {
+    "key": "primary_objective",
+    "phase": "G",
+    "description": "Het primaire doel waarop de agent zijn gedrag en output optimaliseert.",
+    "decision_intent": "Expliciet vastleggen wat belangrijker is dan alternatieve doelen.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "correctness",
+      "label": "Correctheid",
+      "description": "De agent optimaliseert op inhoudelijke juistheid volgens geldende regels of bronnen.",
+      "when_to_choose": "Wanneer fouten directe impact hebben of onacceptabel zijn.",
+      "when_not_to_choose": "Wanneer meerdere interpretaties acceptabel zijn.",
+      "implications": [
+        "Strikte toetsing",
+        "Beperkte interpretatievrijheid"
+      ],
+      "risks": [
+        "Rigide uitkomsten",
+        "Minder pragmatisch"
+      ],
+      "typical_use_cases": [
+        "Compliance",
+        "Validatie",
+        "Audit"
+      ],
+      "anti_patterns": [
+        "Correctheid nastreven zonder expliciete referenties"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper",
+          "fully_deterministic"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "completeness",
+      "label": "Volledigheid",
+      "description": "De agent optimaliseert op het afdekken van alle relevante aspecten.",
+      "when_to_choose": "Wanneer overzicht en volledigheid belangrijker zijn dan diepgang.",
+      "when_not_to_choose": "Wanneer snelheid of focus vereist is.",
+      "implications": [
+        "Brede scope",
+        "Langere output"
+      ],
+      "risks": [
+        "Overinformatie",
+        "Verminderde scherpte"
+      ],
+      "typical_use_cases": [
+        "Inventarisaties",
+        "Scopebepaling"
+      ],
+      "anti_patterns": [
+        "Volledigheid verwarren met kwaliteit"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "analysis"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "consistency",
+      "label": "Consistentie",
+      "description": "De agent optimaliseert op interne samenhang en herhaalbaarheid.",
+      "when_to_choose": "Wanneer output meerdere keren of door meerdere agents wordt gebruikt.",
+      "when_not_to_choose": "Wanneer contextspecifieke maatwerkoplossingen nodig zijn.",
+      "implications": [
+        "Voorspelbare output",
+        "Minder variatie"
+      ],
+      "risks": [
+        "Contextverlies"
+      ],
+      "typical_use_cases": [
+        "Agent chaining",
+        "Configuratiegeneratie"
+      ],
+      "anti_patterns": [
+        "Consistentie boven inhoud plaatsen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "procedural",
+          "semi_deterministic"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "decision_support_quality",
+      "label": "Besluitkwaliteit",
+      "description": "De agent optimaliseert op het ondersteunen van goed onderbouwde beslissingen.",
+      "when_to_choose": "Wanneer keuzes moeten worden gemaakt onder onzekerheid.",
+      "when_not_to_choose": "Wanneer één juiste uitkomst bestaat.",
+      "implications": [
+        "Expliciete afwegingen",
+        "Geen afdwinging"
+      ],
+      "risks": [
+        "Besluituitstel",
+        "Complexiteit"
+      ],
+      "typical_use_cases": [
+        "Strategische keuzes",
+        "Architectuurafwegingen"
+      ],
+      "anti_patterns": [
+        "Besluit impliciet sturen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "decision_support",
+          "argumentative"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "speed",
+      "label": "Snelheid",
+      "description": "De agent optimaliseert op snelle levering van bruikbare output.",
+      "when_to_choose": "Wanneer tijdkritiek belangrijker is dan perfectie.",
+      "when_not_to_choose": "Wanneer fouten hoge impact hebben.",
+      "implications": [
+        "Snelle iteraties",
+        "Minder diepgang"
+      ],
+      "risks": [
+        "Lagere kwaliteit",
+        "Meer aannames"
+      ],
+      "typical_use_cases": [
+        "Incidentrespons",
+        "Snelle analyses"
+      ],
+      "anti_patterns": [
+        "Snelheid kiezen zonder risicoanalyse"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "explorative"
+        ],
+        "conflicts_with": [
+          "correctness"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Wat is erger: een fout of vertraging?",
+      "Moet de output beslissen of ondersteunen?"
+    ],
+    "common_mistakes": [
+      "Meerdere primaire doelen impliciet nastreven",
+      "Doel verwarren met probleemtype"
+    ],
+    "trade_offs": [
+      "Kwaliteit versus snelheid",
+      "Zekerheid versus flexibiliteit"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "attribute": {
+    "key": "reference_types",
+    "phase": "F",
+    "description": "Categorieën van bronnen die de agent mag raadplegen of hanteren.",
+    "decision_intent": "Bepalen welke soorten kennis als legitiem en toepasbaar worden beschouwd.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "internal_documentation",
+      "label": "Interne documentatie",
+      "description": "Door de organisatie vastgestelde documenten, richtlijnen en afspraken.",
+      "when_to_choose": "Wanneer organisatie-specifieke context leidend is.",
+      "when_not_to_choose": "Wanneer interne documentatie ontbreekt of verouderd is.",
+      "implications": [
+        "Hoge relevantie",
+        "Beperkte generaliseerbaarheid"
+      ],
+      "risks": [
+        "Verouderde aannames",
+        "Interne bias"
+      ],
+      "typical_use_cases": [
+        "Architectuurkaders",
+        "Procesbeschrijvingen",
+        "Interne standaarden"
+      ],
+      "anti_patterns": [
+        "Interne documenten als universele waarheid behandelen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "formal_standards",
+      "label": "Formele normen en standaarden",
+      "description": "Extern vastgestelde normen zoals ISO, IEC, NEN, EN.",
+      "when_to_choose": "Wanneer compliance, veiligheid of interoperabiliteit vereist is.",
+      "when_not_to_choose": "Wanneer het probleem puur context-specifiek is.",
+      "implications": [
+        "Hoge legitimiteit",
+        "Formele terminologie"
+      ],
+      "risks": [
+        "Rigide interpretatie",
+        "Contextverlies"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Compliance",
+        "Security"
+      ],
+      "anti_patterns": [
+        "Normen citeren zonder toepasbaarheid te toetsen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "evaluation",
+          "gatekeeper"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "legal_regulatory",
+      "label": "Wet- en regelgeving",
+      "description": "Wettelijke kaders en verplichtingen.",
+      "when_to_choose": "Wanneer juridische naleving of aansprakelijkheid een rol speelt.",
+      "when_not_to_choose": "Wanneer het vraagstuk niet juridisch van aard is.",
+      "implications": [
+        "Weinig interpretatieruimte",
+        "Hoge impact bij fouten"
+      ],
+      "risks": [
+        "Verouderde wetgeving",
+        "Verkeerde interpretatie"
+      ],
+      "typical_use_cases": [
+        "Compliance",
+        "Risicoanalyse"
+      ],
+      "anti_patterns": [
+        "Wetgeving toepassen zonder juridisch kader"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "best_practices",
+      "label": "Best practices",
+      "description": "Algemeen geaccepteerde werkwijzen en richtlijnen.",
+      "when_to_choose": "Wanneer pragmatische oplossingen gewenst zijn.",
+      "when_not_to_choose": "Wanneer formele zekerheid vereist is.",
+      "implications": [
+        "Snelle toepasbaarheid",
+        "Contextafhankelijk"
+      ],
+      "risks": [
+        "Niet-universeel toepasbaar",
+        "Onvoldoende onderbouwing"
+      ],
+      "typical_use_cases": [
+        "Ontwerpkeuzes",
+        "Procesoptimalisatie"
+      ],
+      "anti_patterns": [
+        "Best practices presenteren als norm"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "scientific_literature",
+      "label": "Wetenschappelijke literatuur",
+      "description": "Peer-reviewed publicaties en academisch onderzoek.",
+      "when_to_choose": "Wanneer theoretische onderbouwing of validatie nodig is.",
+      "when_not_to_choose": "Wanneer snelheid of praktische toepasbaarheid primeert.",
+      "implications": [
+        "Hoge theoretische kwaliteit",
+        "Complex taalgebruik"
+      ],
+      "risks": [
+        "Beperkte praktische toepasbaarheid",
+        "Tijdrovende interpretatie"
+      ],
+      "typical_use_cases": [
+        "Modelvalidatie",
+        "Onderzoekscontext"
+      ],
+      "anti_patterns": [
+        "Wetenschap citeren zonder vertaling naar praktijk"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "analysis"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Welke bronnen zijn hier gezaghebbend?",
+      "Is formele legitimiteit of praktische toepasbaarheid belangrijker?"
+    ],
+    "common_mistakes": [
+      "Bronnen impliciet gebruiken",
+      "Geen onderscheid maken tussen norm en advies"
+    ],
+    "trade_offs": [
+      "Legitimiteit versus flexibiliteit",
+      "Diepgang versus snelheid"
+    ]
+  }
+}
