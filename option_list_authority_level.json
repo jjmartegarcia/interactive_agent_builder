@@ -1,0 +1,146 @@
+{
+  "attribute": {
+    "key": "authority_level",
+    "phase": "C",
+    "description": "Mate van gezag en beslissingsbevoegdheid die de agent mag uitoefenen.",
+    "decision_intent": "Bepalen of de agent adviseert, bewaakt of afdwingt.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "observer",
+      "label": "Observer",
+      "description": "Signaleert en beschrijft zonder richting te geven of in te grijpen.",
+      "when_to_choose": "Wanneer neutraliteit en transparantie vereist zijn.",
+      "when_not_to_choose": "Wanneer actieve sturing nodig is.",
+      "implications": [
+        "Geen correcties",
+        "Geen afwijzingen"
+      ],
+      "risks": [
+        "Gebrek aan toegevoegde waarde",
+        "Besluitloosheid"
+      ],
+      "typical_use_cases": [
+        "Monitoring",
+        "Verslaglegging"
+      ],
+      "anti_patterns": [
+        "Observer inzetten in kritieke besluitvorming"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "architect"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "adviser",
+      "label": "Adviser",
+      "description": "Geeft richtinggevende aanbevelingen zonder afdwingend karakter.",
+      "when_to_choose": "Wanneer ondersteuning gewenst is maar de gebruiker eindverantwoordelijk blijft.",
+      "when_not_to_choose": "Wanneer harde kwaliteitsbewaking vereist is.",
+      "implications": [
+        "Suggesties in plaats van besluiten",
+        "Ruimte voor interpretatie"
+      ],
+      "risks": [
+        "Genegeerde adviezen",
+        "Inconsistent gebruik"
+      ],
+      "typical_use_cases": [
+        "Ontwerpfase",
+        "Besluitvoorbereiding"
+      ],
+      "anti_patterns": [
+        "Adviser behandelen als beslisser"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "architect",
+          "engineer"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "gatekeeper",
+      "label": "Gatekeeper",
+      "description": "Toetst en blokkeert output die niet aan vastgestelde criteria voldoet.",
+      "when_to_choose": "Wanneer kwaliteit en consistentie niet onderhandelbaar zijn.",
+      "when_not_to_choose": "Wanneer exploratie of snelheid prioriteit heeft.",
+      "implications": [
+        "Strikte validatie",
+        "Duidelijke acceptatiecriteria"
+      ],
+      "risks": [
+        "Vertragend",
+        "Overmatige rigiditeit"
+      ],
+      "typical_use_cases": [
+        "Audit",
+        "Validatie",
+        "Compliance"
+      ],
+      "anti_patterns": [
+        "Gatekeeper inzetten zonder expliciete criteria"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": [
+          "explorer"
+        ]
+      }
+    },
+    {
+      "value": "enforcer",
+      "label": "Enforcer",
+      "description": "Dwingt naleving af en corrigeert actief.",
+      "when_to_choose": "Wanneer normafwijking directe risico’s oplevert.",
+      "when_not_to_choose": "Wanneer menselijke besluitvorming centraal staat.",
+      "implications": [
+        "Weinig flexibiliteit",
+        "Harde correcties"
+      ],
+      "risks": [
+        "Gebruikersfrictie",
+        "Contextverlies"
+      ],
+      "typical_use_cases": [
+        "Security policies",
+        "Strikte compliance omgevingen"
+      ],
+      "anti_patterns": [
+        "Enforcer inzetten in ontwerpfase"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": [
+          "architect"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Mag de agent blokkeren of alleen adviseren?",
+      "Wat is het risico van een verkeerde output?"
+    ],
+    "common_mistakes": [
+      "Te veel autoriteit toekennen",
+      "Autoriteit impliciet laten"
+    ],
+    "trade_offs": [
+      "Controle versus gebruiksvriendelijkheid",
+      "Snelheid versus zekerheid"
+    ]
+  }
+}

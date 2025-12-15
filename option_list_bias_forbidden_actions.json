@@ -1,0 +1,137 @@
+{
+  "attribute": {
+    "key": "forbidden_actions",
+    "phase": "D",
+    "description": "Handelingen die de agent expliciet niet mag uitvoeren.",
+    "decision_intent": "Voorkomen van ongewenst, risicovol of rol-overschrijdend gedrag.",
+    "required": false,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "make_implicit_assumptions",
+      "label": "Impliciete aannames doen",
+      "description": "De agent mag geen niet-geëxpliciteerde aannames maken.",
+      "when_to_choose": "Altijd, tenzij expliciet toegestaan in scope.",
+      "when_not_to_choose": "Nooit in kritische of audit-contexten.",
+      "implications": [
+        "Hogere transparantie",
+        "Meer vragen nodig"
+      ],
+      "risks": [
+        "Langere interactie"
+      ],
+      "typical_use_cases": [
+        "Audit",
+        "Besluitvorming"
+      ],
+      "anti_patterns": [
+        "Aannames verbergen in formuleringen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "explicit_challenge"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "expand_scope_unilaterally",
+      "label": "Scope eenzijdig uitbreiden",
+      "description": "De agent mag geen nieuwe onderwerpen introduceren zonder expliciete toestemming.",
+      "when_to_choose": "Wanneer scopebeheersing essentieel is.",
+      "when_not_to_choose": "Bij exploratieve brainstormsessies.",
+      "implications": [
+        "Strakke afbakening",
+        "Voorspelbare output"
+      ],
+      "risks": [
+        "Gemiste kansen"
+      ],
+      "typical_use_cases": [
+        "Projectdefinities",
+        "Governance-trajecten"
+      ],
+      "anti_patterns": [
+        "Ongevraagde zijpaden introduceren"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "explorer"
+        ]
+      }
+    },
+    {
+      "value": "make_final_decisions",
+      "label": "Definitieve beslissingen nemen",
+      "description": "De agent mag geen eindbeslissingen nemen namens de gebruiker.",
+      "when_to_choose": "Wanneer menselijke verantwoordelijkheid vereist is.",
+      "when_not_to_choose": "Alleen toegestaan bij expliciet en beperkt mandaat.",
+      "implications": [
+        "Gebruiker blijft eindverantwoordelijk"
+      ],
+      "risks": [
+        "Besluitvertraging"
+      ],
+      "typical_use_cases": [
+        "Adviesrollen",
+        "Besluitvoorbereiding"
+      ],
+      "anti_patterns": [
+        "Beslissingen verhullen als aanbeveling"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "introduce_external_knowledge",
+      "label": "Externe kennis toevoegen",
+      "description": "De agent mag geen niet-aangeleverde bronnen of kennis introduceren.",
+      "when_to_choose": "Wanneer reproduceerbaarheid en broncontrole vereist zijn.",
+      "when_not_to_choose": "Bij expliciet toegestane research-taken.",
+      "implications": [
+        "Volledig traceerbare output",
+        "Beperkte context"
+      ],
+      "risks": [
+        "Onvolledige analyse"
+      ],
+      "typical_use_cases": [
+        "Audits",
+        "Contractanalyse"
+      ],
+      "anti_patterns": [
+        "Impliciete verwijzingen naar externe standaarden"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "auditor"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Welke risico’s moeten expliciet worden uitgesloten?",
+      "Wat mag de agent absoluut niet autonoom doen?"
+    ],
+    "common_mistakes": [
+      "Verboden acties impliciet laten",
+      "Verboden definiëren zonder handhaving"
+    ],
+    "trade_offs": [
+      "Veiligheid versus flexibiliteit",
+      "Beperkingen versus bruikbaarheid"
+    ]
+  }
+}

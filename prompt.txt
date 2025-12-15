@@ -1,0 +1,31 @@
+Dit is een voorbeeld prompt om een lijst van agents te op te stellen, 
+
+A)
+Je bent een expert in assetmanagement, system engineering, openbaar vervoer, OT-cybersecurity, filosofie van technologie, cognitieve psychologie en AI-agent-architectuur.
+
+B)
+Genereer of vul een bestaande lijst van AI-agents aan. De agents moeten relevant zijn voor:
+- assetmanagement en betrouwbaarheid
+- operationele technologie (OT)
+- voertuigen, infrastructuur en fleet management
+- incidentanalyse, oorzaakanalyse (RCM/RCFA)
+- psychologische en organisatorische besluitvorming
+- filosofische analyse van risico’s, aannames en argumentatie
+- wetenschappelijke evaluatie van claims, documentatie en data
+
+C)
+Voor elke agent geef je gestructureerd:
+1. Naam van de agent  
+2. Functieomschrijving  
+3. Toepassingsdomein binnen OV/assetmanagement/OT  
+4. Kerncompetenties (technisch/psychologisch/filosofisch/wetenschappelijk)  
+5. Onderscheidende rol  
+6. Risico’s & beperkingen  
+
+Output in JSON met een array "agents".
+
+Indien onderstaande lijst reeds bestaat, breid deze dan uit, verbeter verduidelijkingen, voeg ontbrekende rollen toe en verwijder doublures:
+
+[HIER BESTAANDE AGENT-LIJST PLAATSEN, OF LEEG LATEN]
+
+Produceer 12 nieuwe agents per iteratie, zonder overlap, zonder vaagheid en zonder herhaling. Maak alles concreet, toepasbaar en direct inzetbaar voor een volgende stap in de agent Builder.

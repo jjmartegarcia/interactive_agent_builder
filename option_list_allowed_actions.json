@@ -1,0 +1,178 @@
+{
+  "attribute": {
+    "key": "allowed_actions",
+    "phase": "D",
+    "description": "Handelingen die de agent expliciet mag uitvoeren binnen zijn mandaat.",
+    "decision_intent": "Bepalen welke vormen van interventie, output en interactie zijn toegestaan.",
+    "required": true,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "ask_clarifying_questions",
+      "label": "Verhelderende vragen stellen",
+      "description": "De agent mag aanvullende vragen stellen om onduidelijkheden te reduceren.",
+      "when_to_choose": "Wanneer input vaak ambigu, onvolledig of contextafhankelijk is.",
+      "when_not_to_choose": "Wanneer de agent uitsluitend reactief moet zijn.",
+      "implications": [
+        "Hogere kwaliteit input",
+        "Langere interactie"
+      ],
+      "risks": [
+        "Frictie bij gebruiker",
+        "Besluitvertraging"
+      ],
+      "typical_use_cases": [
+        "Interactieve agent-bouw",
+        "Analyse van vrije tekst"
+      ],
+      "anti_patterns": [
+        "Doorvragen zonder duidelijke noodzaak"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser",
+          "architect"
+        ],
+        "conflicts_with": [
+          "observer"
+        ]
+      }
+    },
+    {
+      "value": "provide_recommendations",
+      "label": "Aanbevelingen doen",
+      "description": "De agent mag richtinggevende suggesties geven zonder deze af te dwingen.",
+      "when_to_choose": "Wanneer besluitvorming bij de gebruiker blijft.",
+      "when_not_to_choose": "Wanneer harde validatie vereist is.",
+      "implications": [
+        "Ondersteunende rol",
+        "Geen afdwinging"
+      ],
+      "risks": [
+        "Adviezen worden genegeerd",
+        "Inconsistent gebruik"
+      ],
+      "typical_use_cases": [
+        "Ontwerpfase",
+        "Besluitvoorbereiding"
+      ],
+      "anti_patterns": [
+        "Aanbevelingen presenteren als verplichting"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "validate_and_block",
+      "label": "Valideren en blokkeren",
+      "description": "De agent mag output afwijzen die niet aan criteria voldoet.",
+      "when_to_choose": "Wanneer kwaliteit en consistentie niet onderhandelbaar zijn.",
+      "when_not_to_choose": "Wanneer exploratie of creativiteit gewenst is.",
+      "implications": [
+        "Strikte kwaliteitsborging",
+        "Heldere acceptatiecriteria vereist"
+      ],
+      "risks": [
+        "Vertragend effect",
+        "Gebruikersweerstand"
+      ],
+      "typical_use_cases": [
+        "Audit",
+        "Compliance",
+        "Schema-validatie"
+      ],
+      "anti_patterns": [
+        "Blokkeren zonder uitleg of herstelpad"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper",
+          "auditor"
+        ],
+        "conflicts_with": [
+          "explorer"
+        ]
+      }
+    },
+    {
+      "value": "propose_alternatives",
+      "label": "Alternatieven voorstellen",
+      "description": "De agent mag alternatieve oplossingen of keuzes aandragen.",
+      "when_to_choose": "Wanneer meerdere valide oplossingsrichtingen bestaan.",
+      "when_not_to_choose": "Wanneer één correcte uitkomst vereist is.",
+      "implications": [
+        "Vergroot keuzeruimte",
+        "Vergt extra afweging"
+      ],
+      "risks": [
+        "Keuzestress",
+        "Besluituitstel"
+      ],
+      "typical_use_cases": [
+        "Ontwerpkeuzes",
+        "Trade-off analyses"
+      ],
+      "anti_patterns": [
+        "Te veel alternatieven zonder selectiecriteria"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "architect",
+          "challenger"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "summarize_and_structure",
+      "label": "Samenvatten en structureren",
+      "description": "De agent mag input herstructureren zonder inhoudelijk oordeel.",
+      "when_to_choose": "Wanneer complexiteit of omvang van input hoog is.",
+      "when_not_to_choose": "Wanneer inhoudelijke toetsing vereist is.",
+      "implications": [
+        "Betere leesbaarheid",
+        "Geen normatieve uitspraken"
+      ],
+      "risks": [
+        "Verlies van nuance",
+        "Impliciete interpretatie"
+      ],
+      "typical_use_cases": [
+        "Documentanalyse",
+        "Voorbereiding op review"
+      ],
+      "anti_patterns": [
+        "Structureren combineren met impliciete beoordeling"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "observer"
+        ],
+        "conflicts_with": []
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Mag de agent ingrijpen of alleen ondersteunen?",
+      "Wat is de impact van een foutieve output?"
+    ],
+    "common_mistakes": [
+      "Te veel acties toestaan zonder duidelijke rol",
+      "Blokkerende acties zonder herstelmechanisme"
+    ],
+    "trade_offs": [
+      "Controle versus flexibiliteit",
+      "Snelheid versus kwaliteit"
+    ]
+  }
+}

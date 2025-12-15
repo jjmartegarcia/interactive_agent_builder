@@ -1,0 +1,50 @@
+{
+  "attribute": {
+    "key": "string",
+    "phase": "string",
+    "description": "string",
+    "decision_intent": "string",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "string",
+      "label": "string",
+      "description": "string",
+      "when_to_choose": "string",
+      "when_not_to_choose": "string",
+      "implications": [
+        "string"
+      ],
+      "risks": [
+        "string"
+      ],
+      "typical_use_cases": [
+        "string"
+      ],
+      "anti_patterns": [
+        "string"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "string"
+        ],
+        "conflicts_with": [
+          "string"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "string"
+    ],
+    "common_mistakes": [
+      "string"
+    ],
+    "trade_offs": [
+      "string"
+    ]
+  }
+}

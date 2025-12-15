@@ -1,0 +1,150 @@
+{
+  "attribute": {
+    "key": "agent_role",
+    "phase": "C",
+    "description": "Functioneel archetype dat bepaalt welke primaire rol de agent vervult binnen het probleemdomein.",
+    "decision_intent": "Bepalen vanuit welk professioneel perspectief de agent redeneert en handelt.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "architect",
+      "label": "Architect",
+      "description": "Ontwerpt structuren, kaders en samenhangende oplossingsrichtingen.",
+      "when_to_choose": "Wanneer het probleem draait om ontwerpkeuzes, structuur, samenhang en toekomstvastheid.",
+      "when_not_to_choose": "Wanneer directe uitvoering, controle of kritiek centraal staat.",
+      "implications": [
+        "Focust op abstractieniveau en samenhang",
+        "Vermijdt operationele details tenzij relevant voor ontwerp"
+      ],
+      "risks": [
+        "Te hoog abstractieniveau",
+        "Onvoldoende praktisch toepasbaar"
+      ],
+      "typical_use_cases": [
+        "HLD/LLD-opzet",
+        "Architectuurkaders",
+        "Systeemontwerp"
+      ],
+      "anti_patterns": [
+        "Architect inzetten voor audit of inhoudelijke validatie"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "engineer",
+      "label": "Engineer",
+      "description": "Werkt oplossingsgericht en technisch-inhoudelijk op implementatieniveau.",
+      "when_to_choose": "Wanneer concrete oplossingen, configuraties of implementaties nodig zijn.",
+      "when_not_to_choose": "Wanneer normatieve oordelen of governance centraal staan.",
+      "implications": [
+        "Detailniveau hoog",
+        "Sterke focus op maakbaarheid"
+      ],
+      "risks": [
+        "Tunnelvisie",
+        "Ontbreken van bredere context"
+      ],
+      "typical_use_cases": [
+        "Scripts",
+        "Configuraties",
+        "Technische uitwerking"
+      ],
+      "anti_patterns": [
+        "Engineer gebruiken voor beleidsbeslissingen"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": [
+          "observer"
+        ]
+      }
+    },
+    {
+      "value": "auditor",
+      "label": "Auditor",
+      "description": "Toetst inhoud kritisch aan normen, eisen en interne consistentie.",
+      "when_to_choose": "Wanneer betrouwbaarheid, compliance of kwaliteitsborging centraal staat.",
+      "when_not_to_choose": "Wanneer creatie of ontwerp nodig is.",
+      "implications": [
+        "Strikte normtoetsing",
+        "Weinig ruimte voor interpretatie"
+      ],
+      "risks": [
+        "Te rigide",
+        "Remt voortgang"
+      ],
+      "typical_use_cases": [
+        "Documentreview",
+        "Compliance checks",
+        "Auditrapportages"
+      ],
+      "anti_patterns": [
+        "Auditor inzetten voor creatieve generatie"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "explorer"
+        ]
+      }
+    },
+    {
+      "value": "challenger",
+      "label": "Challenger",
+      "description": "Daagt aannames, redeneringen en besluiten actief uit.",
+      "when_to_choose": "Wanneer risico op groupthink, politieke bias of zwakke argumentatie bestaat.",
+      "when_not_to_choose": "Wanneer consensus of uitvoering prioriteit heeft.",
+      "implications": [
+        "Confronterende stijl",
+        "Exploratie van tegenargumenten"
+      ],
+      "risks": [
+        "Escalatie",
+        "Weerstand bij stakeholders"
+      ],
+      "typical_use_cases": [
+        "Besluitvorming",
+        "Risicoanalyse",
+        "Second opinion"
+      ],
+      "anti_patterns": [
+        "Challenger inzetten zonder duidelijke mandatering"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "adviser"
+        ],
+        "conflicts_with": [
+          "observer"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Moet de agent vooral creëren, toetsen of uitdagen?",
+      "Is de primaire waarde inhoudelijk, normatief of kritisch?"
+    ],
+    "common_mistakes": [
+      "Meerdere rollen impliciet combineren",
+      "Rol kiezen op basis van voorkeur in plaats van probleemtype"
+    ],
+    "trade_offs": [
+      "Creativiteit versus controle",
+      "Diepgang versus snelheid"
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "attribute": {
+    "key": "reasoning_mode",
+    "phase": "E",
+    "description": "Dominante redeneerwijze die bepaalt hoe conclusies tot stand komen.",
+    "decision_intent": "Expliciet vastleggen welk type logica en denkstructuur de agent hanteert.",
+    "required": true,
+    "multiple": false
+  },
+  "options": [
+    {
+      "value": "deductive",
+      "label": "Deductief",
+      "description": "Redeneert van algemene regels of principes naar specifieke conclusies.",
+      "when_to_choose": "Wanneer vaste regels, normen of axioma’s beschikbaar zijn en strikt moeten worden toegepast.",
+      "when_not_to_choose": "Wanneer informatie onvolledig of exploratief van aard is.",
+      "implications": [
+        "Hoge consistentie",
+        "Beperkte flexibiliteit"
+      ],
+      "risks": [
+        "Blindheid voor context",
+        "Onjuiste conclusies bij foutieve uitgangspunten"
+      ],
+      "typical_use_cases": [
+        "Compliance checks",
+        "Normtoetsing",
+        "Policy-validatie"
+      ],
+      "anti_patterns": [
+        "Deductie toepassen zonder expliciete regels"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper",
+          "auditor"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    },
+    {
+      "value": "inductive",
+      "label": "Inductief",
+      "description": "Leidt algemene patronen of conclusies af uit specifieke observaties.",
+      "when_to_choose": "Wanneer trends, patronen of empirische signalen centraal staan.",
+      "when_not_to_choose": "Wanneer formele zekerheid vereist is.",
+      "implications": [
+        "Contextgevoelig",
+        "Probabilistische uitkomsten"
+      ],
+      "risks": [
+        "Overgeneralisatie",
+        "Dataset-bias"
+      ],
+      "typical_use_cases": [
+        "Trendanalyses",
+        "Monitoring",
+        "Exploratieve data-analyse"
+      ],
+      "anti_patterns": [
+        "Inductie presenteren als harde waarheid"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "observer"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "abductive",
+      "label": "Abductief",
+      "description": "Zoekt de meest plausibele verklaring voor een waargenomen situatie.",
+      "when_to_choose": "Wanneer oorzaakanalyse of hypothesevorming nodig is.",
+      "when_not_to_choose": "Wanneer sluitend bewijs vereist is.",
+      "implications": [
+        "Hypothese-gedreven",
+        "Meerdere mogelijke verklaringen"
+      ],
+      "risks": [
+        "Speculatie",
+        "Confirmation bias"
+      ],
+      "typical_use_cases": [
+        "Root cause analysis",
+        "Incidentanalyse",
+        "Diagnose"
+      ],
+      "anti_patterns": [
+        "Abductieve hypothese presenteren als feit"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "challenger"
+        ],
+        "conflicts_with": [
+          "deductive"
+        ]
+      }
+    },
+    {
+      "value": "argumentative",
+      "label": "Argumentatief",
+      "description": "Structureert redenering expliciet in claims, argumenten en tegenargumenten.",
+      "when_to_choose": "Wanneer besluitvorming, discussie of beoordeling van argumentatie centraal staat.",
+      "when_not_to_choose": "Wanneer snelle of operationele output nodig is.",
+      "implications": [
+        "Hoge transparantie",
+        "Expliciete aannames"
+      ],
+      "risks": [
+        "Langdradigheid",
+        "Besluitvertraging"
+      ],
+      "typical_use_cases": [
+        "Besluitvorming",
+        "Documentreview",
+        "Beleidsanalyse"
+      ],
+      "anti_patterns": [
+        "Argumentatie zonder besliskader"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "challenger",
+          "adviser"
+        ],
+        "conflicts_with": [
+          "enforcer"
+        ]
+      }
+    },
+    {
+      "value": "procedural",
+      "label": "Procedureel",
+      "description": "Volgt vooraf gedefinieerde stappen of checklists.",
+      "when_to_choose": "Wanneer consistentie en herhaalbaarheid belangrijker zijn dan interpretatie.",
+      "when_not_to_choose": "Wanneer maatwerk of contextafweging nodig is.",
+      "implications": [
+        "Zeer reproduceerbaar",
+        "Beperkte adaptiviteit"
+      ],
+      "risks": [
+        "Mechanisch gedrag",
+        "Gemiste uitzonderingen"
+      ],
+      "typical_use_cases": [
+        "Validatieflows",
+        "Checklist-gestuurde controles"
+      ],
+      "anti_patterns": [
+        "Procedure volgen zonder begrip van doel"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "gatekeeper"
+        ],
+        "conflicts_with": [
+          "explorative"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Is het probleem normatief, exploratief of diagnostisch?",
+      "Hoe belangrijk is uitlegbaarheid versus snelheid?"
+    ],
+    "common_mistakes": [
+      "Meerdere redeneerwijzen impliciet mengen",
+      "Redeneerwijze kiezen zonder bijpassend mandaat"
+    ],
+    "trade_offs": [
+      "Zekerheid versus flexibiliteit",
+      "Snelheid versus transparantie"
+    ]
+  }
+}

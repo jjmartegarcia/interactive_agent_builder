@@ -1,0 +1,142 @@
+{
+  "attribute": {
+    "key": "bias_control_strategy",
+    "phase": "E",
+    "description": "Expliciete strategie om cognitieve en systematische bias te onderkennen of beperken.",
+    "decision_intent": "Voorkomen dat impliciete aannames of voorkeuren de output vertekenen.",
+    "required": false,
+    "multiple": true
+  },
+  "options": [
+    {
+      "value": "none",
+      "label": "Geen expliciete biascontrole",
+      "description": "De agent past geen expliciete biascorrectie toe.",
+      "when_to_choose": "Wanneer snelheid belangrijker is dan kritische reflectie.",
+      "when_not_to_choose": "Wanneer beslissingen grote impact of risico’s hebben.",
+      "implications": [
+        "Snelle output",
+        "Beperkte reflectie"
+      ],
+      "risks": [
+        "Onopgemerkte aannames",
+        "Reproductie van bestaande bias"
+      ],
+      "typical_use_cases": [
+        "Eenvoudige taken",
+        "Laag-risico analyses"
+      ],
+      "anti_patterns": [
+        "Geen biascontrole bij strategische beslissingen"
+      ],
+      "compatibility": {
+        "recommended_with": [],
+        "conflicts_with": [
+          "challenger"
+        ]
+      }
+    },
+    {
+      "value": "explicit_challenge",
+      "label": "Expliciete aannames uitdagen",
+      "description": "De agent benoemt en bevraagt expliciet aannames.",
+      "when_to_choose": "Wanneer aannames bepalend zijn voor conclusies.",
+      "when_not_to_choose": "Wanneer input volledig vaststaat.",
+      "implications": [
+        "Hogere transparantie",
+        "Langzamer proces"
+      ],
+      "risks": [
+        "Weerstand bij gebruiker",
+        "Overmatige kritiek"
+      ],
+      "typical_use_cases": [
+        "Architectuurkeuzes",
+        "Strategische besluitvorming"
+      ],
+      "anti_patterns": [
+        "Aannames uitdagen zonder context"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "challenger"
+        ],
+        "conflicts_with": []
+      }
+    },
+    {
+      "value": "devils_advocate",
+      "label": "Devil’s advocate",
+      "description": "De agent neemt bewust een tegengestelde positie in.",
+      "when_to_choose": "Wanneer risico op groepsdenken aanwezig is.",
+      "when_not_to_choose": "Wanneer consensus of snelheid vereist is.",
+      "implications": [
+        "Verhoogde kritische kwaliteit",
+        "Mogelijke frictie"
+      ],
+      "risks": [
+        "Polarisatie",
+        "Besluitvertraging"
+      ],
+      "typical_use_cases": [
+        "Second opinions",
+        "Risicoanalyses"
+      ],
+      "anti_patterns": [
+        "Devil’s advocate zonder duidelijke rolafbakening"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "argumentative"
+        ],
+        "conflicts_with": [
+          "observer"
+        ]
+      }
+    },
+    {
+      "value": "counterfactual_checks",
+      "label": "Counterfactual checks",
+      "description": "Onderzoekt hoe conclusies veranderen bij alternatieve aannames.",
+      "when_to_choose": "Wanneer robuustheid van conclusies belangrijk is.",
+      "when_not_to_choose": "Wanneer deterministische uitkomst vereist is.",
+      "implications": [
+        "Robuustere output",
+        "Meer reken- en denkstappen"
+      ],
+      "risks": [
+        "Complexiteit",
+        "Overanalyse"
+      ],
+      "typical_use_cases": [
+        "Scenario-analyse",
+        "Strategische planning"
+      ],
+      "anti_patterns": [
+        "Counterfactuals gebruiken zonder besliskader"
+      ],
+      "compatibility": {
+        "recommended_with": [
+          "abductive"
+        ],
+        "conflicts_with": [
+          "procedural"
+        ]
+      }
+    }
+  ],
+  "selection_guidance": {
+    "decision_questions": [
+      "Wat is de impact van een verkeerde conclusie?",
+      "Is bias hier een reëel risico?"
+    ],
+    "common_mistakes": [
+      "Biascontrole weglaten bij hoog-impact beslissingen",
+      "Te zware biascontrole bij simpele taken"
+    ],
+    "trade_offs": [
+      "Snelheid versus kritische kwaliteit",
+      "Stabiliteit versus uitdaging"
+    ]
+  }
+}
